@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Runnings Heating & Air</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ice: #E6F4FB;
+    --sky: #378ADD;
+    --deep: #042C53;
+    --frost: #B5D4F4;
+    --warm: #EF9F27;
+    --dark: #0C1B2E;
+    --mid: #185FA5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(4, 44, 83, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(181, 212, 244, 0.15);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .logo span { color: var(--warm); }
+
+  nav a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--warm); }
+
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+
+  .nav-cta {
+    background: var(--warm);
+    color: var(--dark) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+  }
+
+  .nav-cta:hover { background: #ffb63d; color: var(--dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0C1B2E 0%, #042C53 60%, #185FA5 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(55,138,221,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(239, 159, 39, 0.15);
+    border: 1px solid rgba(239, 159, 39, 0.4);
+    color: var(--warm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--warm);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--warm);
+    color: var(--dark);
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: #ffb63d; transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.05); }
+
+  /* HERO IMAGE SIDE */
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-left: 3rem;
+  }
+
+  .hero-img-main {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 320px;
+    position: relative;
+  }
+
+  .hero-img-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-img-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .hero-img-sm {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 160px;
+  }
+
+  .hero-img-sm img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* STAT BAR */
+  .stat-bar {
+    background: var(--warm);
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--dark);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(12, 27, 46, 0.7);
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(12, 27, 46, 0.2);
+  }
+
+  /* SERVICES */
+  .section { padding: 5rem 4rem; }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .section-sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(181, 212, 244, 0.12);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:hover {
+    background: rgba(55,138,221,0.08);
+    border-color: rgba(55,138,221,0.35);
+    transform: translateY(-3px);
+  }
+
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: #fff;
+  }
+
+  .service-card p {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* WHY US */
+  .why-section {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-img {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 420px;
+    position: relative;
+  }
+
+  .why-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .why-img-overlay {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    background: var(--warm);
+    color: var(--dark);
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .why-points { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .why-point {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .why-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--warm);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .why-point h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #fff;
+  }
+
+  .why-point p {
+    font-size: 0.87rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* HOURS + CONTACT */
+  .contact-section {
+    background: linear-gradient(135deg, #042C53, #0C1B2E);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .hours-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(181,212,244,0.12);
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .hours-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    color: var(--warm);
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+  }
+
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row span:first-child { color: rgba(255,255,255,0.6); }
+  .hours-row span:last-child { font-weight: 500; color: #fff; }
+  .closed { color: rgba(255,255,255,0.3) !important; }
+
+  .contact-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    color: var(--warm);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .contact-item-icon { font-size: 1.4rem; }
+
+  .contact-item-text { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+  .contact-item-val { font-size: 1rem; font-weight: 600; color: #fff; }
+
+  .call-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--warm);
+    color: var(--dark);
+    text-decoration: none;
+    padding: 1.1rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .call-btn:hover { background: #ffb63d; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: #060E1A;
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 7rem 1.5rem 3rem;
+      text-align: center;
+    }
+
+    .hero-sub { margin: 0 auto 2rem; }
+    .hero-ctas { justify-content: center; }
+    .hero-visual { padding-left: 0; margin-top: 2rem; }
+
+    .stat-bar { padding: 1.5rem 2rem; }
+    .stat-divider { display: none; }
+
+    .section { padding: 3.5rem 1.5rem; }
+
+    .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .why-img { height: 260px; }
+
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Cool Runnings <span>H&A</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#contact">Hours</a>
+    <a href="tel:8885552222" class="nav-cta">Call Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">&#10003; Licensed &amp; Insured</div>
+    <h1>Keep Your<br>Home <em>Cool</em><br>&amp; Comfortable</h1>
+    <p class="hero-sub">Professional heating and air conditioning services you can trust. Fast response, fair pricing, and work done right the first time.</p>
+    <div class="hero-ctas">
+      <a href="tel:8885552222" class="btn-primary">&#128222; (888) 555-2222</a>
+      <a href="#services" class="btn-secondary">Our Services &#8595;</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-main">
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80" alt="HVAC technician working" onerror="this.style.background='rgba(55,138,221,0.2)';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center';" />
+    </div>
+    <div class="hero-img-row">
+      <div class="hero-img-sm">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&q=80" alt="Air conditioning unit" onerror="this.style.background='rgba(55,138,221,0.15)';" />
+      </div>
+      <div class="hero-img-sm">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="HVAC system" onerror="this.style.background='rgba(55,138,221,0.15)';" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item">
+    <span class="stat-num">15+</span>
+    <span class="stat-label">Years Experience</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">2,400+</span>
+    <span class="stat-label">Happy Customers</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">Same Day</span>
+    <span class="stat-label">Service Available</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Satisfaction Guarantee</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <span class="section-tag">What We Do</span>
+  <h2 class="section-title">Full-Service HVAC<br>Solutions</h2>
+  <p class="section-sub">From routine maintenance to emergency repairs, we handle it all with speed and professionalism.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">&#10052;</span>
+      <h3>AC Installation</h3>
+      <p>New system installation with expert sizing, placement, and setup for maximum efficiency and comfort.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">&#128293;</span>
+      <h3>Heating Systems</h3>
+      <p>Furnace and heat pump installation, repair, and maintenance to keep you warm all winter long.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">&#128295;</span>
+      <h3>AC Repair</h3>
+      <p>Fast diagnosis and repair of any AC issue — we get your system back up and running quickly.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">&#128203;</span>
+      <h3>Maintenance Plans</h3>
+      <p>Regular tune-ups and inspections to extend the life of your system and prevent costly breakdowns.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">&#127961;</span>
+      <h3>Indoor Air Quality</h3>
+      <p>Air purifiers, humidifiers, and filtration systems for cleaner, healthier air inside your home.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">&#9889;</span>
+      <h3>Emergency Service</h3>
+      <p>HVAC emergencies don't wait for business hours. We're here when you need us most.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-section" id="why">
+  <div class="why-grid">
+    <div class="why-img">
+      <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700&q=80" alt="HVAC professional" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.parentElement.style.background='rgba(55,138,221,0.1)'" />
+      <div class="why-img-overlay">&#128197; Mon–Fri &nbsp;|&nbsp; 8AM – 5PM</div>
+    </div>
+    <div>
+      <span class="section-tag">Why Choose Us</span>
+      <h2 class="section-title">The Cool Runnings<br>Difference</h2>
+      <p class="section-sub">We're not just another HVAC company. We treat your home like our own.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-dot"></div>
+          <div>
+            <h4>Upfront Pricing</h4>
+            <p>No surprise charges or hidden fees. You'll know the cost before we start any work.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-dot"></div>
+          <div>
+            <h4>Certified Technicians</h4>
+            <p>All of our techs are fully licensed, insured, and background-checked for your peace of mind.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-dot"></div>
+          <div>
+            <h4>Fast Response Times</h4>
+            <p>We know comfort can't wait. We work hard to get to you the same day you call.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-dot"></div>
+          <div>
+            <h4>Satisfaction Guaranteed</h4>
+            <p>We stand behind every job we do. If you're not happy, we make it right.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + HOURS -->
+<section class="section contact-section" id="contact">
+  <span class="section-tag">Reach Us</span>
+  <h2 class="section-title">Hours &amp; Contact</h2>
+  <p class="section-sub">We're ready to help Monday through Friday. Give us a call or stop by anytime during business hours.</p>
+
+  <div class="contact-grid">
+    <div class="hours-card">
+      <h3>Business Hours</h3>
+      <div class="hours-row"><span>Monday</span><span>8:00 AM – 5:00 PM</span></div>
+      <div class="hours-row"><span>Tuesday</span><span>8:00 AM – 5:00 PM</span></div>
+      <div class="hours-row"><span>Wednesday</span><span>8:00 AM – 5:00 PM</span></div>
+      <div class="hours-row"><span>Thursday</span><span>8:00 AM – 5:00 PM</span></div>
+      <div class="hours-row"><span>Friday</span><span>8:00 AM – 5:00 PM</span></div>
+      <div class="hours-row"><span>Saturday</span><span class="closed">Closed</span></div>
+      <div class="hours-row"><span>Sunday</span><span class="closed">Closed</span></div>
+    </div>
+
+    <div class="contact-info">
+      <h3>Get In Touch</h3>
+      <div class="contact-item">
+        <span class="contact-item-icon">&#128222;</span>
+        <div>
+          <div class="contact-item-text">Call or Text</div>
+          <div class="contact-item-val">(888) 555-2222</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">&#128205;</span>
+        <div>
+          <div class="contact-item-text">Service Area</div>
+          <div class="contact-item-val">Local & Surrounding Areas</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">&#9203;</span>
+        <div>
+          <div class="contact-item-text">Response Time</div>
+          <div class="contact-item-val">Same Day Service Available</div>
+        </div>
+      </div>
+      <a href="tel:8885552222" class="call-btn">&#128222; Call Now — (888) 555-2222</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="font-size:1.2rem;">Cool Runnings <span style="color:var(--warm);">H&A</span></div>
+  <p>© 2025 Cool Runnings Heating & Air. All rights reserved.</p>
+  <p>Mon–Fri &nbsp;8AM–5PM &nbsp;|&nbsp; (888) 555-2222</p>
+</footer>
+
+</body>
+</html>
